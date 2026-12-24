@@ -185,3 +185,4 @@ JOIN regions r ON r.region_name = TRIM(s.raw_region)
 JOIN sites si ON si.site_name = TRIM(s.raw_site) AND si.country_id = co.country_id AND si.region_id = r.region_id
 JOIN segments seg ON seg.segment_name = TRIM(s.raw_segment)
 JOIN computers comp ON comp.system_name = TRIM(s.raw_name) AND comp.site_id = si.site_id AND comp.segment_id = seg.segment_id;
+’’’
