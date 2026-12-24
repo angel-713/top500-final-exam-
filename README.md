@@ -212,17 +212,3 @@ JOIN computers comp
  AND comp.site_id = si.site_id
  AND comp.segment_id = seg.segment_id;
 
-### 2. 順手在網頁版新增 2 個 SQL 檔案草稿（各 1 次 commit）
-
-在瀏覽器倉庫首頁點 **Add file → Create new file**：
-* `db/init/01_schema.sql`：放上面 `CREATE TABLE` 段落（commit：`feat(db): add 3NF schema SQL`）。
-* `db/init/02_etl.sql`：放上面 `INSERT IGNORE` 段落（commit：`feat(db): add SQL ETL statements`）。
-
-### 3. 確認課程頁與倉庫狀態
-
-* 課程頁 `yo-1.ct.ntust.edu.tw` 已經顯示儲存成功，不用再重綁。
-* `README.md` 的 Mermaid ER 圖也已經渲染正常。
-
-* **完成驗證**：倉庫的 `Commits` 多出這幾筆，且 `README.md` 往下滑看得到 ER 圖與 SQL 區塊，手機階段就算收工。
-
-之後到電腦時，只要 `git pull` 把這幾個檔拉下來，再補 `data/data.tsv`、`app/`（HTML + CSS + Express + HTMX + `Dockerfile`）與 `compose.yaml` 跑 `docker compose up --build` 即可。
