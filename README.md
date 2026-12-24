@@ -56,10 +56,10 @@ erDiagram
         double r_peak
         double r_max
     }
-’’’
+
 ### 2. 建表與 ETL SQL 骨架（MySQL 8.0，每段附註解）
 
-```sql
+sql
 -- 1. 建立暫存表（Extract 階段：先原封不動承接 data.tsv 欄位，避免匯入時因格式卡住）
 CREATE TABLE IF NOT EXISTS staging_top500 (
     raw_rank VARCHAR(32),
