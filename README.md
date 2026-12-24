@@ -56,7 +56,7 @@ erDiagram
         double r_peak
         double r_max
     }
-
+’’’
 ### 2. 建表與 ETL SQL 骨架（MySQL 8.0，每段附註解）
 
 ```sql
