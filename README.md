@@ -51,7 +51,7 @@ erDiagram
         int rank_num
         bigint cores
         double r_peak
-    }
+    }’’’
 ## SQL Schema & ETL (MySQL 8.0)
 
 ```sql
@@ -212,8 +212,6 @@ JOIN computers comp
  AND comp.site_id = si.site_id
  AND comp.segment_id = seg.segment_id;
 
-    double r_peak
-}
-```
+    
 
 
