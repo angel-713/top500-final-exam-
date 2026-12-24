@@ -51,7 +51,9 @@ erDiagram
         int rank_num
         bigint cores
         double r_peak
-    }’’’
+    }
+```
+
 ## SQL Schema & ETL (MySQL 8.0)
 
 ```sql
