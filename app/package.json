@@ -1,0 +1,4 @@
+{
+  "name": "top500-app",
+  "dependencies": { "express": "^4.21.0", "mysql2": "^3.11.0" }
+}

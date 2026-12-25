@@ -1,0 +1,27 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: top500
+    ports: ["3306:3306"]
+    volumes: [db_data:/var/lib/mysql, ./db/init:/docker-entrypoint-initdb.d]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    build: ./app
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: top500
+      DB_USER: root
+      DB_PASSWORD: rootpassword
+    ports: ["3000:3000"]
+    volumes: [./data:/app/data:ro, ./db/init:/app/db-init:ro]
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  db_data:
