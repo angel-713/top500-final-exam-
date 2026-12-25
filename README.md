@@ -213,7 +213,10 @@ JOIN computers comp
   ON comp.system_name = TRIM(s.raw_name)
  AND comp.site_id = si.site_id
  AND comp.segment_id = seg.segment_id;
-
+SELECT
+  (SELECT COUNT(*) FROM staging_top500) AS staged_rows,
+  (SELECT COUNT(*) FROM computers) AS computers_cnt,
+  (SELECT COUNT(*) FROM rankings) AS rankings_cnt;
     
 
 
